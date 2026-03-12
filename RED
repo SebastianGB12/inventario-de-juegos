@@ -1,0 +1,76 @@
+public class Inventario_de_videojuiegos {
+
+    
+    static String[] nombres;
+    static double[] precios;
+    static int[] stock;
+
+    public static void main(String[] args) {
+       
+        nombres = new String[] { "Dead by Daylight", "R.E.P.O", "PEAK", "Halo", "cuphead",
+                "minecraft" };
+        precios = new double[] { 20.00, 59.99, 29.99, 24.99, 69.99, 29.99 };
+        stock = new int[] { 3, 0, 8, 5, 2, 0 };
+
+      
+        System.out.println("\n======== INVENTARIO DE VIDEOJUEGOS ========");
+        imprimirReporte();
+
+       
+        System.out.println("\n======== RESUMEN FINAL ========");
+        mostrarResumen();
+    }
+
+    
+    static double calcularValorTotal(double precio, int cantidadStock) {
+        return precio * cantidadStock;
+    }
+
+    
+    static String clasificarStock(int idJuego) {
+        if (stock[idJuego] == 0) {
+            return "Agotado";
+        } else if (stock[idJuego] >= 1 && stock[idJuego] <= 4) {
+            return "Stock bajo";
+        } else {
+            return "Disponible";
+        }
+    }
+
+    
+    static void imprimirReporte() {
+        System.out.println("\nNombre Juego                    | Precio   | Stock | Clasificación | Valor Total");
+        System.out.println("================================+========+======+===============+============");
+
+        for (int i = 0; i < nombres.length; i++) {
+            double valorTotal = calcularValorTotal(precios[i], stock[i]);
+            String clasificacion = clasificarStock(i);
+
+            System.out.printf("%-30s | $%-7.2f | %-5d | %-13s | $%.2f%n",
+                    nombres[i], precios[i], stock[i], clasificacion, valorTotal);
+        }
+    }
+
+    
+    static void mostrarResumen() {
+        
+        int indiceMaximo = 0;
+
+        for (int i = 1; i < precios.length; i++) {
+            if (precios[i] > precios[indiceMaximo]) {
+                indiceMaximo = i;
+            }
+        }
+
+        
+        double valorTotalInventario = 0;
+        for (int i = 0; i < nombres.length; i++) {
+            valorTotalInventario += calcularValorTotal(precios[i], stock[i]);
+        }
+
+        
+        System.out.println("\nJuego más caro: " + nombres[indiceMaximo] + " ($"
+                + String.format("%.2f", precios[indiceMaximo]) + ")");
+        System.out.println("Valor total del inventario: $" + String.format("%.2f", valorTotalInventario));
+    }
+}
